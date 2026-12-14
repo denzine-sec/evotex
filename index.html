@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eVoteX | Blockchain-based Electronic Voting System, Kenya</title>
+<meta name="description" content="eVoteX is a blockchain-based electronic voting system for Kenya: tamper-proof, biometric-secured, instantly counted and publicly auditable.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗳️</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="logo">e</span>Vote<b>X</b></a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <nav id="menu">
+    <a href="#about">Overview</a><a href="#architecture">Architecture</a><a href="#workflow">Workflow</a>
+    <a href="#demo">Live Demo</a><a href="#diagrams">Diagrams</a><a href="#stack">Tech</a><a href="#risks">Challenges</a>
+    <a class="cta" href="portal.html">Vote / Portal</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="flagbar"><i></i><i></i><i></i></div>
+  <p class="eyebrow">KENYA · Blockchain-based Electronic Voting System</p>
+  <h1>Every vote counted.<br><span>Nobody can change it.</span></h1>
+  <p class="lead">eVoteX combines biometrics, end-to-end encryption and a permissioned blockchain to prevent vote rigging, count instantly and make elections transparent and trusted.</p>
+  <div class="actions"><a class="btn primary" href="portal.html">Open voting portal</a><a class="btn" href="#demo">Try the simulator</a><a class="btn" href="#architecture">Explore the system</a></div>
+  <div class="stats">
+    <div><b data-count="5">0</b><span>Core goals</span></div>
+    <div><b data-count="6">0</b><span>System modules</span></div>
+    <div><b data-count="256">0</b><span>bit AES encryption</span></div>
+    <div><b data-count="1">0</b><span>Vote per voter</span></div>
+  </div>
+</section>
+
+<section id="about" class="sec reveal">
+  <h2>Project goals</h2>
+  <p class="sub">Designed by Desmond Machango, 2026. Five goals drive every design decision.</p>
+  <div class="grid g5">
+    <article class="card"><span class="ico">🛡️</span><h3>Prevent rigging</h3><p>Votes are immutable blockchain records. No vote can be altered or deleted.</p></article>
+    <article class="card"><span class="ico">⚡</span><h3>Instant counting</h3><p>Smart contracts tally automatically and update a live dashboard.</p></article>
+    <article class="card"><span class="ico">🔍</span><h3>Transparency and trust</h3><p>Anyone can verify totals and transactions, but never who voted for whom.</p></article>
+    <article class="card"><span class="ico">🏛️</span><h3>Physical integration</h3><p>Online status syncs with polling stations so nobody votes twice.</p></article>
+    <article class="card"><span class="ico">🧬</span><h3>Biometric safety</h3><p>Fingerprint or face checks stop double voting and impersonation.</p></article>
+  </div>
+</section>
+
+<section id="architecture" class="sec alt reveal">
+  <h2>Core architecture</h2>
+  <p class="sub">Select a module to see its purpose, features and flow.</p>
+  <div class="tabs" id="modTabs" role="tablist"></div>
+  <div class="panel" id="modPanel" aria-live="polite"></div>
+  <h3 class="mt">Key features</h3>
+  <div class="grid g3" id="features"></div>
+</section>
+
+<section id="workflow" class="sec reveal">
+  <h2>System workflow</h2>
+  <p class="sub">Nine steps from registration to a vote that can never be cast twice. Click a step.</p>
+  <div class="stepper" id="stepper"></div>
+  <div class="stepinfo" id="stepInfo"></div>
+</section>
+
+<section id="demo" class="sec alt reveal">
+  <h2>Interactive simulator</h2>
+  <p class="sub">A working in-browser simulation: real SHA-256 hashing, real AES-GCM vote encryption and a hash-linked chain. Data stays in your browser. <span class="pill" id="srv">Backend: checking…</span></p>
+  <div class="demo">
+    <div class="wiz">
+      <ol class="wsteps" id="wsteps"><li>Register</li><li>Authenticate</li><li>Vote</li><li>Receipt</li></ol>
+
+      <div class="wpane" data-p="0">
+        <h3>1. Voter registration</h3>
+        <label>Full name<input id="rName" placeholder="e.g. Wanjiru Kamau" autocomplete="off"></label>
+        <label>National ID (8 digits)<input id="rId" inputmode="numeric" maxlength="8" placeholder="12345678" autocomplete="off"></label>
+        <div class="bio" id="rBio"><div class="scan"></div><span>Click to scan fingerprint</span></div>
+        <button class="btn primary" id="rBtn">Register voter</button>
+        <p class="msg" id="rMsg"></p>
+      </div>
+
+      <div class="wpane" data-p="1" hidden>
+        <h3>2. Multi-factor authentication</h3>
+        <label>National ID<input id="aId" inputmode="numeric" maxlength="8" autocomplete="off"></label>
+        <div class="bio" id="aBio"><div class="scan"></div><span>Click to verify biometrics</span></div>
+        <button class="btn" id="otpBtn">Send OTP</button>
+        <label>One-time password<input id="aOtp" inputmode="numeric" maxlength="6" placeholder="6 digits"></label>
+        <button class="btn primary" id="aBtn">Verify and continue</button>
+        <p class="msg" id="aMsg"></p>
+      </div>
+
+      <div class="wpane" data-p="2" hidden>
+        <h3>3. Cast your vote</h3>
+        <p class="note">Demo ballot with fictional candidates. Your choice is encrypted on this device before it is stored.</p>
+        <div class="cands" id="cands"></div>
+        <button class="btn primary" id="vBtn" disabled>Confirm and encrypt vote</button>
+        <p class="msg" id="vMsg"></p>
+      </div>
+
+      <div class="wpane" data-p="3" hidden>
+        <h3>4. Vote recorded</h3>
+        <div class="receipt"><span>Tracking ID</span><code id="rcpt"></code><span>Block</span><b id="rBlock"></b><span>Ciphertext</span><code id="rCipher"></code></div>
+        <p class="note">Keep your tracking ID. Paste it in the verifier to confirm your vote was counted, without revealing your choice. Your status is now <b>VOTED</b>: you cannot vote again online or at a polling station.</p>
+        <button class="btn" id="again">Register another voter</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="box">
+        <h4>Live results <small id="turnout"></small></h4>
+        <div id="bars"></div>
+        <div class="alert" id="fraud">AI monitor: no anomalies detected</div>
+      </div>
+      <div class="box">
+        <h4>Verify a receipt</h4>
+        <div class="row"><input id="vId" placeholder="Paste tracking ID"><button class="btn" id="vfy">Verify</button></div>
+        <p class="msg" id="vfMsg"></p>
+      </div>
+      <div class="box">
+        <h4>Polling station check <small>physical integration</small></h4>
+        <div class="row"><input id="pId" inputmode="numeric" maxlength="8" placeholder="National ID"><button class="btn" id="pst">Scan</button></div>
+        <p class="msg" id="pMsg"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="explorer">
+    <div class="exhead"><h3>Blockchain explorer</h3>
+      <div><button class="btn sm" id="valBtn">Validate chain</button><button class="btn sm warn" id="tamper">Tamper with a block</button><button class="btn sm" id="reset">Reset demo</button></div></div>
+    <p class="msg" id="chainMsg"></p>
+    <div class="chain" id="chain"></div>
+  </div>
+</section>
+
+<section id="diagrams" class="sec reveal">
+  <h2>System diagrams</h2>
+  <div class="tabs" id="dgTabs"></div>
+  <div class="panel diagram" id="dgPanel"></div>
+</section>
+
+<section id="stack" class="sec alt reveal">
+  <h2>Technology stack</h2>
+  <div class="grid g3" id="stackGrid"></div>
+  <h3 class="mt">Database design</h3>
+  <div class="tblwrap"><table><thead><tr><th>Table</th><th>Fields</th><th>Layer</th></tr></thead><tbody>
+    <tr><td>Voter</td><td>voter_id, name, ID_number, biometric_hash, registration_status</td><td>PostgreSQL / MongoDB</td></tr>
+    <tr><td>Votes</td><td>vote_id, voter_id_hash, encrypted_vote, timestamp, status</td><td>Blockchain + DB metadata</td></tr>
+    <tr><td>Admin</td><td>admin_id, name, role, access_rights</td><td>PostgreSQL / MongoDB</td></tr>
+    <tr><td>Audit_Logs</td><td>log_id, action, user_id, timestamp, device_info</td><td>PostgreSQL / MongoDB</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="risks" class="sec reveal">
+  <h2>Challenges and advanced features</h2>
+  <div class="two">
+    <div><h3>Challenges we plan for</h3><div class="acc" id="risks"></div></div>
+    <div><h3>Next-level features</h3><ul class="chips" id="adv"></ul></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="flagbar"><i></i><i></i><i></i></div>
+  <p><b>eVoteX</b> · Blockchain-based Electronic Voting System for Kenya · Designed by Desmond Machango, 2026</p>
+  <p class="small">Educational prototype. Not for use in real elections without legal approval and electoral commission partnership.</p>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/chain.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
